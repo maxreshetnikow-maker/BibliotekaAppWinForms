@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             buttonSave = new Button();
             menuStrip1 = new MenuStrip();
             файлToolStripMenuItem = new ToolStripMenuItem();
@@ -36,13 +37,23 @@
             оПрограммеToolStripMenuItem = new ToolStripMenuItem();
             buttonAdd = new Button();
             dataGridViewVisitors = new DataGridView();
+            idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            lastNameDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            firstNameDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            midNameDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            adressDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            phoneDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
+            visitorsBindingSource = new BindingSource(components);
             buttonDelete = new Button();
             groupBox1 = new GroupBox();
             buttonSearch = new Button();
             textBoxSearch = new TextBox();
             label1 = new Label();
+            справочникиToolStripMenuItem = new ToolStripMenuItem();
+            книгиToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewVisitors).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)visitorsBindingSource).BeginInit();
             groupBox1.SuspendLayout();
             SuspendLayout();
             // 
@@ -59,7 +70,7 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(24, 24);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, справкаToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, справкаToolStripMenuItem, справочникиToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1611, 33);
@@ -91,7 +102,7 @@
             // оПрограммеToolStripMenuItem
             // 
             оПрограммеToolStripMenuItem.Name = "оПрограммеToolStripMenuItem";
-            оПрограммеToolStripMenuItem.Size = new Size(227, 34);
+            оПрограммеToolStripMenuItem.Size = new Size(270, 34);
             оПрограммеToolStripMenuItem.Text = "О программе";
             оПрограммеToolStripMenuItem.Click += оПрограммеToolStripMenuItem_Click;
             // 
@@ -108,16 +119,64 @@
             // dataGridViewVisitors
             // 
             dataGridViewVisitors.AllowUserToAddRows = false;
+            dataGridViewVisitors.AutoGenerateColumns = false;
             dataGridViewVisitors.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewVisitors.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewVisitors.Location = new Point(83, 94);
+            dataGridViewVisitors.Columns.AddRange(new DataGridViewColumn[] { idDataGridViewTextBoxColumn, lastNameDataGridViewTextBoxColumn, firstNameDataGridViewTextBoxColumn, midNameDataGridViewTextBoxColumn, adressDataGridViewTextBoxColumn, phoneDataGridViewTextBoxColumn });
+            dataGridViewVisitors.DataSource = visitorsBindingSource;
+            dataGridViewVisitors.Location = new Point(87, 88);
             dataGridViewVisitors.Name = "dataGridViewVisitors";
-            dataGridViewVisitors.ReadOnly = true;
             dataGridViewVisitors.RowHeadersWidth = 62;
             dataGridViewVisitors.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewVisitors.Size = new Size(1001, 432);
             dataGridViewVisitors.TabIndex = 8;
             dataGridViewVisitors.CellContentClick += dataGridViewVisitors_CellContentClick;
+            // 
+            // idDataGridViewTextBoxColumn
+            // 
+            idDataGridViewTextBoxColumn.DataPropertyName = "id";
+            idDataGridViewTextBoxColumn.HeaderText = "id";
+            idDataGridViewTextBoxColumn.MinimumWidth = 8;
+            idDataGridViewTextBoxColumn.Name = "idDataGridViewTextBoxColumn";
+            // 
+            // lastNameDataGridViewTextBoxColumn
+            // 
+            lastNameDataGridViewTextBoxColumn.DataPropertyName = "LastName";
+            lastNameDataGridViewTextBoxColumn.HeaderText = "LastName";
+            lastNameDataGridViewTextBoxColumn.MinimumWidth = 8;
+            lastNameDataGridViewTextBoxColumn.Name = "lastNameDataGridViewTextBoxColumn";
+            // 
+            // firstNameDataGridViewTextBoxColumn
+            // 
+            firstNameDataGridViewTextBoxColumn.DataPropertyName = "FirstName";
+            firstNameDataGridViewTextBoxColumn.HeaderText = "FirstName";
+            firstNameDataGridViewTextBoxColumn.MinimumWidth = 8;
+            firstNameDataGridViewTextBoxColumn.Name = "firstNameDataGridViewTextBoxColumn";
+            // 
+            // midNameDataGridViewTextBoxColumn
+            // 
+            midNameDataGridViewTextBoxColumn.DataPropertyName = "MidName";
+            midNameDataGridViewTextBoxColumn.HeaderText = "MidName";
+            midNameDataGridViewTextBoxColumn.MinimumWidth = 8;
+            midNameDataGridViewTextBoxColumn.Name = "midNameDataGridViewTextBoxColumn";
+            // 
+            // adressDataGridViewTextBoxColumn
+            // 
+            adressDataGridViewTextBoxColumn.DataPropertyName = "Adress";
+            adressDataGridViewTextBoxColumn.HeaderText = "Adress";
+            adressDataGridViewTextBoxColumn.MinimumWidth = 8;
+            adressDataGridViewTextBoxColumn.Name = "adressDataGridViewTextBoxColumn";
+            // 
+            // phoneDataGridViewTextBoxColumn
+            // 
+            phoneDataGridViewTextBoxColumn.DataPropertyName = "Phone";
+            phoneDataGridViewTextBoxColumn.HeaderText = "Phone";
+            phoneDataGridViewTextBoxColumn.MinimumWidth = 8;
+            phoneDataGridViewTextBoxColumn.Name = "phoneDataGridViewTextBoxColumn";
+            // 
+            // visitorsBindingSource
+            // 
+            visitorsBindingSource.DataSource = typeof(data.visitors);
             // 
             // buttonDelete
             // 
@@ -168,6 +227,20 @@
             label1.TabIndex = 0;
             label1.Text = "Фамилия";
             // 
+            // справочникиToolStripMenuItem
+            // 
+            справочникиToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { книгиToolStripMenuItem });
+            справочникиToolStripMenuItem.Name = "справочникиToolStripMenuItem";
+            справочникиToolStripMenuItem.Size = new Size(139, 29);
+            справочникиToolStripMenuItem.Text = "Справочники";
+            // 
+            // книгиToolStripMenuItem
+            // 
+            книгиToolStripMenuItem.Name = "книгиToolStripMenuItem";
+            книгиToolStripMenuItem.Size = new Size(270, 34);
+            книгиToolStripMenuItem.Text = "Книги";
+            книгиToolStripMenuItem.Click += книгиToolStripMenuItem_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -182,10 +255,12 @@
             MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Программа Библиотека";
+            FormClosing += Form1_FormClosing;
             Load += Form1_Load_1;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewVisitors).EndInit();
+            ((System.ComponentModel.ISupportInitialize)visitorsBindingSource).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);
@@ -207,5 +282,14 @@
         private Button buttonSearch;
         private TextBox textBoxSearch;
         private Label label1;
+        private DataGridViewTextBoxColumn idDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn lastNameDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn firstNameDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn midNameDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn adressDataGridViewTextBoxColumn;
+        private DataGridViewTextBoxColumn phoneDataGridViewTextBoxColumn;
+        private BindingSource visitorsBindingSource;
+        private ToolStripMenuItem справочникиToolStripMenuItem;
+        private ToolStripMenuItem книгиToolStripMenuItem;
     }
 }

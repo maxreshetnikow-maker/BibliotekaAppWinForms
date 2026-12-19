@@ -1,18 +1,20 @@
+using BibliotekaAppWinForms.data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using BibliotekaAppWinForms.data;
-using Microsoft.EntityFrameworkCore.Storage;
 
 namespace BibliotekaAppWinForms
 {
     public partial class Form1 : Form
     {
-        private List<visitors> _visitors;
+        private readonly BiblContext _context;
         public Form1()
         {
             InitializeComponent();
+            _context = new BiblContext();
             //genreCroud();
             //employeesCroud();
             //visitorsCroud();
@@ -331,19 +333,16 @@ namespace BibliotekaAppWinForms
 
         private void Form1_Load_1(object sender, EventArgs e)
         {
-            InitTestData();
-            RefreshTable(_visitors);
+            _context.Database.EnsureCreated();
+            LoadVisitors();
         }
 
-        private void InitTestData()
+
+        private void LoadVisitors()
         {
-            _visitors = new List<visitors>
-            {
-                new visitors { id = 1, LastName = "Иванов", FirstName = "Иван", MidName = "Иванович", Adress = "г. Екатеринбург, ул. Ленина, 10", Phone = "89001112233" },
-                new visitors { id = 2, LastName = "Смирнова", FirstName = "Анна", MidName = "Сергеевна", Adress = "г. Екатеринбург, ул. Мира, 5", Phone = "89004445566" },
-                new visitors { id = 3, LastName = "Козлов", FirstName = "Дмитрий", MidName = "Олегович", Adress = "г. Екатеринбург, пр. Космонавтов, 15", Phone = "89007778899" }
-            };
+            visitorsBindingSource.DataSource = _context.visitors.ToList();
         }
+
         private void RefreshTable(List<visitors> list)
         {
             dataGridViewVisitors.DataSource = null;
@@ -352,7 +351,23 @@ namespace BibliotekaAppWinForms
 
         public void buttonSave_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Данные сохранены!", "Информация");
+            try
+            {
+                visitorsBindingSource.EndEdit();
+
+                if (_context.visitors.Local.Any(v => string.IsNullOrWhiteSpace(v.LastName) || string.IsNullOrWhiteSpace(v.FirstName)))
+                {
+                    MessageBox.Show("Фамилия и имя посетителя не могут быть пустыми!", "Ошибка валидации", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                _context.SaveChanges();
+                MessageBox.Show("Изменения успешно сохранены в базе данных.", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка при сохранении: " + ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
 
@@ -363,8 +378,7 @@ namespace BibliotekaAppWinForms
 
         private void оПрограммеToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var form = new FormAbout();
-            form.Show();
+            new FormAbout().ShowDialog();
         }
 
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
@@ -374,12 +388,10 @@ namespace BibliotekaAppWinForms
 
         private void button1_Click(object sender, EventArgs e)
         {
-            var form = new FormVisit();
-            if (form.ShowDialog() == DialogResult.OK && form.CreatedVisitor != null)
+            var form = new FormVisit(_context);
+            if (form.ShowDialog() == DialogResult.OK)
             {
-                form.CreatedVisitor.id = _visitors.Count > 0 ? _visitors.Max(v => v.id) + 1 : 1;
-                _visitors.Add(form.CreatedVisitor);
-                RefreshTable(_visitors);
+                LoadVisitors();
             }
         }
 
@@ -392,38 +404,62 @@ namespace BibliotekaAppWinForms
         {
             if (string.IsNullOrWhiteSpace(textBoxSearch.Text))
             {
-                RefreshTable(_visitors);
+                LoadVisitors();
             }
         }
 
         private void buttonSearch_Click(object sender, EventArgs e)
         {
+            var query = _context.visitors.AsQueryable();
             var text = textBoxSearch.Text.Trim();
-            if (string.IsNullOrEmpty(text))
+
+            if (!string.IsNullOrWhiteSpace(text))
             {
-                RefreshTable(_visitors);
-                return;
+                query = query.Where(v => v.LastName.Contains(text));
             }
 
-            var filtered = _visitors
-                .Where(v => v.LastName.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0)
-                .ToList();
-
-            RefreshTable(filtered);
+            visitorsBindingSource.DataSource = query.ToList();
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
         {
-            if (dataGridViewVisitors.CurrentRow?.DataBoundItem is visitors selected)
+            if (visitorsBindingSource.Current == null)
             {
-                if (MessageBox.Show($"Удалить посетителя {selected.LastName}?", "Подтверждение", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                MessageBox.Show("Выберите запись для удаления.", "Предупреждение", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var selected = (visitors)visitorsBindingSource.Current;
+            var confirm = MessageBox.Show($"Удалить посетителя {selected.LastName}?", "Подтверждение удаления", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.Yes)
+            {
+                try
                 {
-                    _visitors.Remove(selected);
-                    RefreshTable(_visitors);
+                    _context.visitors.Remove(selected);
+                    _context.SaveChanges();
+                    LoadVisitors();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка при удалении: " + ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
 
-        
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            _context.Dispose();
+        }
+
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void книгиToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new FormBooks(_context).ShowDialog();
+        }
     }
 }

@@ -142,7 +142,7 @@
             buttonCancel.TabIndex = 11;
             buttonCancel.Text = "Отмена";
             buttonCancel.UseVisualStyleBackColor = false;
-            buttonCancel.Click += button2_Click;
+            buttonCancel.Click += this.buttonCancel_Click;
             // 
             // FormVisit
             // 
