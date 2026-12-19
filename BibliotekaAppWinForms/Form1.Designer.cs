@@ -35,6 +35,8 @@
             выходToolStripMenuItem = new ToolStripMenuItem();
             справкаToolStripMenuItem = new ToolStripMenuItem();
             оПрограммеToolStripMenuItem = new ToolStripMenuItem();
+            справочникиToolStripMenuItem = new ToolStripMenuItem();
+            книгиToolStripMenuItem = new ToolStripMenuItem();
             buttonAdd = new Button();
             dataGridViewVisitors = new DataGridView();
             idDataGridViewTextBoxColumn = new DataGridViewTextBoxColumn();
@@ -49,8 +51,8 @@
             buttonSearch = new Button();
             textBoxSearch = new TextBox();
             label1 = new Label();
-            справочникиToolStripMenuItem = new ToolStripMenuItem();
-            книгиToolStripMenuItem = new ToolStripMenuItem();
+            аналитикаToolStripMenuItem = new ToolStripMenuItem();
+            анализДанныхToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewVisitors).BeginInit();
             ((System.ComponentModel.ISupportInitialize)visitorsBindingSource).BeginInit();
@@ -70,7 +72,7 @@
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(24, 24);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, справкаToolStripMenuItem, справочникиToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, справкаToolStripMenuItem, справочникиToolStripMenuItem, аналитикаToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1611, 33);
@@ -102,9 +104,23 @@
             // оПрограммеToolStripMenuItem
             // 
             оПрограммеToolStripMenuItem.Name = "оПрограммеToolStripMenuItem";
-            оПрограммеToolStripMenuItem.Size = new Size(270, 34);
+            оПрограммеToolStripMenuItem.Size = new Size(227, 34);
             оПрограммеToolStripMenuItem.Text = "О программе";
             оПрограммеToolStripMenuItem.Click += оПрограммеToolStripMenuItem_Click;
+            // 
+            // справочникиToolStripMenuItem
+            // 
+            справочникиToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { книгиToolStripMenuItem });
+            справочникиToolStripMenuItem.Name = "справочникиToolStripMenuItem";
+            справочникиToolStripMenuItem.Size = new Size(139, 29);
+            справочникиToolStripMenuItem.Text = "Справочники";
+            // 
+            // книгиToolStripMenuItem
+            // 
+            книгиToolStripMenuItem.Name = "книгиToolStripMenuItem";
+            книгиToolStripMenuItem.Size = new Size(270, 34);
+            книгиToolStripMenuItem.Text = "Книги";
+            книгиToolStripMenuItem.Click += книгиToolStripMenuItem_Click;
             // 
             // buttonAdd
             // 
@@ -227,19 +243,19 @@
             label1.TabIndex = 0;
             label1.Text = "Фамилия";
             // 
-            // справочникиToolStripMenuItem
+            // аналитикаToolStripMenuItem
             // 
-            справочникиToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { книгиToolStripMenuItem });
-            справочникиToolStripMenuItem.Name = "справочникиToolStripMenuItem";
-            справочникиToolStripMenuItem.Size = new Size(139, 29);
-            справочникиToolStripMenuItem.Text = "Справочники";
+            аналитикаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { анализДанныхToolStripMenuItem });
+            аналитикаToolStripMenuItem.Name = "аналитикаToolStripMenuItem";
+            аналитикаToolStripMenuItem.Size = new Size(113, 29);
+            аналитикаToolStripMenuItem.Text = "Аналитика";
             // 
-            // книгиToolStripMenuItem
+            // анализДанныхToolStripMenuItem
             // 
-            книгиToolStripMenuItem.Name = "книгиToolStripMenuItem";
-            книгиToolStripMenuItem.Size = new Size(270, 34);
-            книгиToolStripMenuItem.Text = "Книги";
-            книгиToolStripMenuItem.Click += книгиToolStripMenuItem_Click;
+            анализДанныхToolStripMenuItem.Name = "анализДанныхToolStripMenuItem";
+            анализДанныхToolStripMenuItem.Size = new Size(270, 34);
+            анализДанныхToolStripMenuItem.Text = "Анализ данных";
+            анализДанныхToolStripMenuItem.Click += анализДанныхToolStripMenuItem_Click;
             // 
             // Form1
             // 
@@ -291,5 +307,7 @@
         private BindingSource visitorsBindingSource;
         private ToolStripMenuItem справочникиToolStripMenuItem;
         private ToolStripMenuItem книгиToolStripMenuItem;
+        private ToolStripMenuItem аналитикаToolStripMenuItem;
+        private ToolStripMenuItem анализДанныхToolStripMenuItem;
     }
 }

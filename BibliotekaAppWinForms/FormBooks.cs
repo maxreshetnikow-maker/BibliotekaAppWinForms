@@ -35,12 +35,24 @@ namespace BibliotekaAppWinForms
 
         private void FormBooks_Load(object sender, EventArgs e)
         {
-            if (!_context.genres.Any())
+            if (_context.genres.Count() < 3)
             {
                 _context.genres.AddRange(
                     new genre { genrez = "Фантастика" },
                     new genre { genrez = "Классическая литература" },
                     new genre { genrez = "Детектив" }
+                );
+                _context.SaveChanges();
+            }
+
+            if (_context.books.Count() < 3)
+            {
+                var gList = _context.genres.ToList();
+                _context.books.AddRange(
+                    new books { name = "Дюна", author = "Фрэнк Герберт", year = "2020", GenreID = gList[0].id },
+                    new books { name = "Марсианин", author = "Энди Вейер", year = "2021", GenreID = gList[0].id },
+                    new books { name = "Преступление и наказание", author = "Ф.М. Достоевский", year = "2018", GenreID = gList[1].id },
+                    new books { name = "Шерлок Холмс", author = "А. Конан Дойл", year = "2019", GenreID = gList[2].id }
                 );
                 _context.SaveChanges();
             }

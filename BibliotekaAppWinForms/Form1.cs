@@ -461,5 +461,10 @@ namespace BibliotekaAppWinForms
         {
             new FormBooks(_context).ShowDialog();
         }
+
+        private void анализДанныхToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            new FormAnalytics(_context).ShowDialog();
+        }
     }
 }
